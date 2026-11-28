@@ -33,6 +33,7 @@ public class DailySalesController {
     @FXML private VBox bestSellerBox;
     @FXML private TableView<CustomerOrder> ordersTable;
     @FXML private TableColumn<CustomerOrder, String> ticketCol;
+    @FXML private TableColumn<CustomerOrder, String> customerCol;
     @FXML private TableColumn<CustomerOrder, String> timeCol;
     @FXML private TableColumn<CustomerOrder, String> itemsCol;
     @FXML private TableColumn<CustomerOrder, String> paymentCol;
@@ -80,6 +81,7 @@ public class DailySalesController {
 
         DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
         fillColumn(ticketCol, order -> "#" + order.getTicketLabel());
+        fillColumn(customerCol, order -> order.getCustomer().getName());
         fillColumn(timeCol, order -> order.getPaidTime().format(timeFormat));
         fillColumn(itemsCol, order -> String.valueOf(order.getUnitCount()));
         fillColumn(paymentCol, CustomerOrder::getPayMethod);

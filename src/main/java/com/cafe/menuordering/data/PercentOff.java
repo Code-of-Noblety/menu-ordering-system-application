@@ -18,6 +18,11 @@ public class PercentOff implements DiscountRule {
     }
 
     @Override
+    public boolean requiresId() {
+        return true;
+    }
+
+    @Override
     public double getDiscount(double subtotal) {
         double discount = subtotal * rate;
 

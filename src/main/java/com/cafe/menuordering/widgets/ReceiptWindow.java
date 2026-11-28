@@ -89,6 +89,9 @@ public final class ReceiptWindow {
         addLine(text, center(order.getPaidTime().format(dateFormat)));
         addLine(text, center(order.getDineMode()));
         addLine(text, divider);
+        addLine(text, fit("Customer: " + order.getCustomer().getName()));
+        addLine(text, "Mobile: " + order.getCustomer().getMaskedMobile());
+        addLine(text, divider);
 
         for (OrderLine line : order.getItems()) {
             String itemText = line.getQuantity() + "x " + line.getProduct().getName();
@@ -135,5 +138,12 @@ public final class ReceiptWindow {
             spaces = Math.max(1, WIDTH - left.length() - right.length());
         }
         return left + " ".repeat(spaces) + right;
+    }
+
+    private static String fit(String line) {
+        if (line.length() <= WIDTH) {
+            return line;
+        }
+        return line.substring(0, WIDTH - 2) + "..";
     }
 }

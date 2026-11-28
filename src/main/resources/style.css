@@ -235,3 +235,5 @@
 .progress-bar { -fx-padding: 0; }
 .progress-bar > .track { -fx-background-color: #EEEEEA; -fx-background-radius: 999; -fx-background-insets: 0; }
 .progress-bar > .bar { -fx-background-color: #1F1F1D; -fx-background-radius: 999; -fx-background-insets: 0; -fx-padding: 5; }
+
+.text-field.field-invalid { -fx-border-color: #9B2C2C; }

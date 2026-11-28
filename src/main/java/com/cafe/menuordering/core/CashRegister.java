@@ -68,6 +68,13 @@ public class CashRegister {
         if (order.getItems().isEmpty()) {
             throw new IllegalStateException("The cart is empty.");
         }
+        if (order.getCustomer() == null) {
+            throw new IllegalStateException("Customer details are required before payment.");
+        }
+        if (order.getDiscount().requiresId() && order.getCustomer().getDiscountId().isEmpty()) {
+            throw new IllegalStateException(
+                    "An ID number is required for " + order.getDiscount().getName() + ".");
+        }
         double total = order.getGrandTotal();
 
         if (cashGiven + 0.001 < total) {

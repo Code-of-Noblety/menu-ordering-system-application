@@ -16,6 +16,10 @@ public final class CheckoutFlow {
             return;
         }
 
+        if (!CustomerDialog.show(app, order)) {
+            return;
+        }
+
         Optional<CustomerOrder> paid = PaymentDialog.show(app, order);
         if (paid.isPresent()) {
             ReceiptWindow.show(app, paid.get());

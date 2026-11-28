@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="420.0" spacing="6.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.menuordering.screens.CustomerFormController">
+   <children>
+      <Label styleClass="dialog-heading" text="Customer details" />
+      <Label fx:id="orderLabel" styleClass="subtext" text="Queue no. 0001" />
+      <Label styleClass="subtext-bold" text="Full name">
+         <VBox.margin>
+            <javafx.geometry.Insets top="10.0" />
+         </VBox.margin>
+      </Label>
+      <TextField fx:id="nameField" promptText="e.g. Juan Dela Cruz" />
+      <Label fx:id="nameError" styleClass="error-text" />
+      <Label styleClass="subtext-bold" text="Age" />
+      <TextField fx:id="ageField" promptText="e.g. 21" />
+      <Label fx:id="ageError" styleClass="error-text" />
+      <Label styleClass="subtext-bold" text="Mobile number" />
+      <TextField fx:id="mobileField" promptText="09XXXXXXXXX" />
+      <Label fx:id="mobileError" styleClass="error-text" />
+      <Label styleClass="subtext-bold" text="Email (optional)" />
+      <TextField fx:id="emailField" promptText="name@example.com" />
+      <Label fx:id="emailError" styleClass="error-text" />
+      <VBox fx:id="discountBox" spacing="6.0">
+         <children>
+            <Label fx:id="discountLabel" styleClass="subtext-bold" text="ID number" />
+            <TextField fx:id="discountIdField" promptText="Student or senior ID number" />
+            <Label fx:id="discountIdError" styleClass="error-text" />
+         </children>
+      </VBox>
+   </children>
+</VBox>

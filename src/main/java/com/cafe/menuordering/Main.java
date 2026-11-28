@@ -39,7 +39,6 @@ public class Main extends Application {
         window.setTitle("Cafe Ordering System");
         window.setMinWidth(Math.min(1100, width));
         window.setMinHeight(Math.min(680, height));
-        window.getIcons().add(new javafx.scene.image.Image(getClass().getResourceAsStream("/kioskpos-icon.png")));
         window.setScene(scene);
         showStart();
         window.show();

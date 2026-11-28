@@ -13,6 +13,7 @@ public class CustomerOrder {
     private final ObservableList<OrderLine> items = FXCollections.observableArrayList();
     private DiscountRule discountRule = new NoDiscount();
     private String dineMode = "Dine in";
+    private CustomerInfo customer;
 
     private boolean paid;
     private String payMethod = "";
@@ -101,6 +102,14 @@ public class CustomerOrder {
 
     public void setDineMode(String newMode) {
         dineMode = newMode;
+    }
+
+    public CustomerInfo getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(CustomerInfo customer) {
+        this.customer = customer;
     }
 
     public int getTicketNo() {

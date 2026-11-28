@@ -71,6 +71,7 @@
                         <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
                            <columns>
                               <TableColumn fx:id="ticketCol" sortable="false" text="Queue" />
+                              <TableColumn fx:id="customerCol" sortable="false" text="Customer" />
                               <TableColumn fx:id="timeCol" sortable="false" text="Time" />
                               <TableColumn fx:id="itemsCol" sortable="false" text="Items" />
                               <TableColumn fx:id="paymentCol" sortable="false" text="Payment" />
