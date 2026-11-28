@@ -2,10 +2,8 @@ package com.cafe.menuordering.tools;
 
 import java.util.regex.Pattern;
 
-// Every check returns null when the text is fine, or a short message for the user.
 public final class InputCheck {
 
-    // Youngest customer allowed to place an order. Change this one number to change the rule.
     public static final int MIN_ORDER_AGE = 12;
     public static final int MAX_AGE = 120;
 
@@ -58,7 +56,6 @@ public final class InputCheck {
         return null;
     }
 
-    // Email is optional, but if something is typed it has to look like an email.
     public static String checkEmail(String text) {
         String email = text == null ? "" : text.trim();
         if (email.isEmpty()) {
@@ -81,7 +78,6 @@ public final class InputCheck {
         return null;
     }
 
-    // Removes spaces and dashes, and turns +639... into 09... so numbers are stored one way.
     public static String cleanMobile(String text) {
         String number = text == null ? "" : text.replace(" ", "").replace("-", "");
         if (number.startsWith("+639") && number.length() == 13) {
