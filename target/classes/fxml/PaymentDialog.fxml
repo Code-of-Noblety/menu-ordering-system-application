@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="480.0" spacing="16.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.menuordering.screens.PaymentController">
+   <fx:define>
+      <ToggleGroup fx:id="paymentMethods" />
+   </fx:define>
+   <children>
+      <HBox alignment="CENTER_LEFT">
+         <children>
+            <Label styleClass="dialog-heading" text="Payment" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="queueLabel" styleClass="status-pill, status-pill-neutral" text="Queue no. 0001" />
+         </children>
+      </HBox>
+      <VBox spacing="4.0" styleClass="due-box">
+         <children>
+            <Label styleClass="subtext" text="Total due" />
+            <Label fx:id="amountDueLabel" styleClass="due-amount" text="₱0.00" />
+         </children>
+      </VBox>
+      <HBox spacing="8.0">
+         <children>
+            <ToggleButton fx:id="cashButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" selected="true" styleClass="payment-method-button" text="Cash" toggleGroup="$paymentMethods" HBox.hgrow="ALWAYS" />
+            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="payment-method-button" text="GCash" toggleGroup="$paymentMethods" HBox.hgrow="ALWAYS" />
+            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="payment-method-button" text="Card" toggleGroup="$paymentMethods" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+      <VBox spacing="6.0">
+         <children>
+            <Label styleClass="subtext-bold" text="Amount tendered" />
+            <TextField fx:id="cashField" promptText="0.00" styleClass="cash-field" />
+            <Label fx:id="hintLabel" styleClass="faint-text" text="Amount must be at least the total due." />
+         </children>
+      </VBox>
+      <HBox spacing="8.0">
+         <children>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onQuickCash" styleClass="button-outline, button-small" text="₱100" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onQuickCash" styleClass="button-outline, button-small" text="₱200" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onQuickCash" styleClass="button-outline, button-small" text="₱500" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onQuickCash" styleClass="button-outline, button-small" text="₱1000" HBox.hgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onQuickCash" styleClass="button-outline, button-small" text="Exact" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" styleClass="change-box">
+         <children>
+            <Label styleClass="success-text-bold" text="Change" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="changeLabel" styleClass="change-amount" text="—" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

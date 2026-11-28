@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="380.0" spacing="10.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.menuordering.screens.ItemFormController">
+   <children>
+      <Label fx:id="formTitle" styleClass="dialog-heading" text="Add item" />
+      <Label styleClass="subtext-bold" text="Item code" />
+      <TextField fx:id="code" promptText="e.g. ML-009" />
+      <Label styleClass="subtext-bold" text="Name" />
+      <TextField fx:id="name" promptText="Item name" />
+      <Label styleClass="subtext-bold" text="Category" />
+      <ComboBox fx:id="category" maxWidth="1.7976931348623157E308" />
+      <Label styleClass="subtext-bold" text="Price (PHP)" />
+      <TextField fx:id="price" promptText="0.00" />
+      <CheckBox fx:id="available" mnemonicParsing="false" selected="true" text="Available (in stock)" />
+      <Label fx:id="error" styleClass="error-text" />
+   </children>
+</VBox>

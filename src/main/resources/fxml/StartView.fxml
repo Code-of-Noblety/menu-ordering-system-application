@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="36.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.menuordering.screens.StartController">
+   <children>
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <StackPane fx:id="logo" maxHeight="60.0" maxWidth="60.0" minHeight="60.0" minWidth="60.0" prefHeight="60.0" prefWidth="60.0" styleClass="app-logo, app-logo-large" />
+            <Label styleClass="welcome-title" text="Cafe Ordering System" />
+            <Label styleClass="subtext" text="Choose how you want to start" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" spacing="24.0">
+         <children>
+            <VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" spacing="12.0" styleClass="start-card">
+               <padding>
+                  <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+               </padding>
+               <children>
+                  <StackPane fx:id="kioskIcon" maxHeight="64.0" maxWidth="64.0" minHeight="64.0" minWidth="64.0" prefHeight="64.0" prefWidth="64.0" styleClass="icon-tile-round, icon-tile-blue" />
+                  <Label styleClass="dialog-heading" text="Customer kiosk" />
+                  <Label styleClass="subtext" text="Browse the menu and place your own order." wrapText="true" />
+                  <Region VBox.vgrow="ALWAYS" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onStartKiosk" styleClass="button-dark" text="Start ordering" />
+               </children>
+            </VBox>
+            <VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" spacing="12.0" styleClass="start-card">
+               <padding>
+                  <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+               </padding>
+               <children>
+                  <StackPane fx:id="staffIcon" maxHeight="64.0" maxWidth="64.0" minHeight="64.0" minWidth="64.0" prefHeight="64.0" prefWidth="64.0" styleClass="icon-tile-round, icon-tile-violet" />
+                  <Label styleClass="dialog-heading" text="Staff / Cashier" />
+                  <Label styleClass="subtext" text="Take orders, manage the menu and view daily sales." wrapText="true" />
+                  <Label styleClass="subtext-bold" text="Enter PIN" />
+                  <PasswordField fx:id="pinField" onAction="#onStaffLogin" promptText="4-digit PIN" styleClass="pin-field" />
+                  <Label fx:id="error" styleClass="error-text" />
+                  <Label styleClass="faint-text" text="Demo PIN: 1234" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onStaffLogin" styleClass="button-dark" text="Log in" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

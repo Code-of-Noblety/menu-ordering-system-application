@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxWidth="340.0" minWidth="340.0" prefWidth="340.0" spacing="12.0" styleClass="cart-panel" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.menuordering.screens.CartController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER_LEFT">
+         <children>
+            <Label styleClass="section-title" text="Current order" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Hyperlink onAction="#onClearCart" styleClass="clear-link" text="Clear" />
+         </children>
+      </HBox>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox fx:id="itemList" />
+         </content>
+      </ScrollPane>
+      <VBox spacing="8.0">
+         <children>
+            <Label styleClass="bold-text" text="Discount" />
+            <ComboBox fx:id="discountPicker" maxWidth="1.7976931348623157E308" promptText="Select discount" />
+            <HBox spacing="8.0">
+               <children>
+                  <TextField fx:id="promoField" onAction="#onApplyPromo" promptText="Promo code" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#onApplyPromo" styleClass="button-outline" text="Apply" />
+               </children>
+            </HBox>
+            <Label fx:id="promoMessage" styleClass="faint-text" />
+         </children>
+      </VBox>
+      <VBox spacing="6.0">
+         <children>
+            <HBox>
+               <children>
+                  <Label styleClass="subtext" text="Subtotal" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="subtotalLabel" styleClass="subtext" text="₱0.00" />
+               </children>
+            </HBox>
+            <HBox>
+               <children>
+                  <Label fx:id="discountNameLabel" styleClass="subtext" text="Discount" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="discountAmountLabel" styleClass="subtext" text="₱0.00" />
+               </children>
+            </HBox>
+            <HBox>
+               <children>
+                  <Label styleClass="subtext" text="VAT (12%)" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="vatLabel" styleClass="subtext" text="₱0.00" />
+               </children>
+            </HBox>
+            <HBox>
+               <children>
+                  <Label styleClass="total-text" text="Total" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="totalLabel" styleClass="total-text" text="₱0.00" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <Button fx:id="chargeButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onChargeClicked" styleClass="button-dark" text="Charge ₱0.00" />
+   </children>
+</VBox>
